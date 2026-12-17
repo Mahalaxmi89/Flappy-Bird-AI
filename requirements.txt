@@ -1,0 +1,10 @@
+# FLAPPY BIRD AI – Smart Flight Dependencies
+# Note: pygame-ce (Pygame Community Edition) is a drop-in replacement for pygame
+# with full Python 3.14 support (imported as `import pygame`).
+pygame-ce>=2.5.0
+numpy>=1.26.0
+pandas>=2.2.0
+scikit-learn>=1.5.0
+matplotlib>=3.8.0
+pillow>=10.0.0
+joblib>=1.3.0
