@@ -1,17 +1,26 @@
+
 """
 Entry point for FLAPPY BIRD AI – Smart Flight.
+Browser-compatible entry point using PyGBag.
 """
 
-from __future__ import annotations
+import asyncio
+import pygame
 
 from game.game_engine import GameEngine
 
 
-def main() -> None:
-    """Launch the game window and run the main event loop."""
+async def main():
+    pygame.init()
+
     engine = GameEngine(headless=False)
-    engine.run()
+
+    try:
+        await engine.run()
+    finally:
+        pygame.quit()
 
 
 if __name__ == "__main__":
-    main()
+    asyncio.run(main())
+

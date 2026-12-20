@@ -2,7 +2,7 @@
 Main GameEngine coordinating states, UI screens, gameplay loop, AI integration,
 sound, dynamic backgrounds, and statistics dashboard.
 """
-
+import asyncio
 from __future__ import annotations
 
 from typing import Dict, List, Optional
@@ -255,15 +255,18 @@ class GameEngine:
         self.dashboard.invalidate_cache()
         self.state = self.GAME_OVER
 
-    def run(self) -> None:
-        """Main 60 FPS game loop."""
-        while self.running:
-            dt = min(0.05, self.clock.tick(config.FPS) / 1000.0)
-            self._handle_events()
-            self._update(dt)
-            self._render()
-            pygame.display.flip()
-        pygame.quit()
+    async def run(self) -> None:
+    while self.running:
+        dt = min(0.05, self.clock.tick(config.FPS) / 1000.0)
+
+        self._handle_events()
+        self._update(dt)
+        self._render()
+        pygame.display.flip()
+
+        await asyncio.sleep(0)
+
+    pygame.quit()
 
     def _handle_events(self) -> None:
         mouse_pos = pygame.mouse.get_pos()

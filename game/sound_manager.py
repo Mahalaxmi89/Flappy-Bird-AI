@@ -33,12 +33,12 @@ class SoundManager:
             return
 
         sfx_files = {
-            "flap": "flap.wav",
-            "score": "score.wav",
-            "collision": "collision.wav",
-            "click": "click.wav",
-            "level_up": "level_up.wav",
-        }
+    "flap": "flap.ogg",
+    "score": "score.ogg",
+    "collision": "collision.ogg",
+    "click": "click.ogg",
+    "level_up": "level_up.ogg",
+}
         for name, filename in sfx_files.items():
             path = config.SOUNDS_DIR / filename
             if path.exists():
@@ -49,7 +49,7 @@ class SoundManager:
                 except pygame.error:
                     pass
 
-        music_path = config.SOUNDS_DIR / "bg_music.wav"
+        music_path = config.SOUNDS_DIR / "bg_music.ogg"
         if music_path.exists():
             try:
                 pygame.mixer.music.load(str(music_path))
